@@ -309,7 +309,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Pipe
   difficultyLevel: 3
   verticalPosLvl: 2
-  randomizedVerticalPos: 0
+  randomizedVerticalPos: 1
   speed: 5
   deathRange: -50
   scoreIncrement: 0
