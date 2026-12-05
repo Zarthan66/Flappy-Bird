@@ -62,9 +62,6 @@ public class Pipes : MonoBehaviour
         currentPos.y = verticalPosLvl;
         transform.position = currentPos;
 
-        Debug.Log("Vertical Position Level: " + verticalPosLvl);
-        Debug.Log("Pipes Position y: " + transform.position.y);
-
 
 
 
