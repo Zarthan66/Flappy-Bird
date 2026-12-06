@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -9,6 +10,7 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] private Text scoreLabel;
     [SerializeField] private Text highScoreLabel;
+    [SerializeField] private Button restartButton;
     [SerializeField] private int scoreGain;
 
     [SerializeField] private int score;
@@ -41,6 +43,7 @@ public class GameManager : MonoBehaviour
         highScore = SaveSystem.Load().highScore;      // load saved value
         highScoreLabel.text = "High Score: " + highScore.ToString();
         Score = 0;
+        restartButton.onClick.AddListener(RestartGame);
     }
 
     // Update is called once per frame
@@ -57,9 +60,16 @@ public class GameManager : MonoBehaviour
             isGameOver = value;
             if (isGameOver)
             {
+                gameObject.SetActive(true);
                 SaveSystem.Save(new SaveData { highScore = highScore });
             }
         }
+    }
+
+    public void RestartGame()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void AddScore()
