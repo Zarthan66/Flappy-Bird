@@ -1,6 +1,8 @@
+using System;
+using System.Threading;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -11,11 +13,16 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Text scoreLabel;
     [SerializeField] private Text highScoreLabel;
     [SerializeField] private Button restartButton;
+    [SerializeField] private CanvasGroup gameOverCanvasGroup;
+    [SerializeField] private Text finalScoreLabel;
+    [SerializeField] private float gameOverDelay = 0.4f;
+    [SerializeField] private float fadeDuration = 0.5f;
     [SerializeField] private int scoreGain;
 
     [SerializeField] private int score;
     [SerializeField] private int highScore;
-    
+
+
 
     public int Score
     {
@@ -40,6 +47,12 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        if (gameOverCanvasGroup != null)
+        {
+            gameOverCanvasGroup.alpha = 0f;
+            gameOverCanvasGroup.gameObject.SetActive(false);
+        }
+
         highScore = SaveSystem.Load().highScore;      // load saved value
         highScoreLabel.text = "High Score: " + highScore.ToString();
         Score = 0;
@@ -57,12 +70,56 @@ public class GameManager : MonoBehaviour
         get { return isGameOver; }
         set
         {
+            if (isGameOver == value) return; // prevents triggering twice (e.g., pipe + ground)
             isGameOver = value;
             if (isGameOver)
             {
-                gameObject.SetActive(true);
                 SaveSystem.Save(new SaveData { highScore = highScore });
+                _ = ShowGameOverAsync();
             }
+        }
+    }
+
+    private async Awaitable ShowGameOverAsync()
+    {
+        var cancellationToken = destroyCancellationToken;
+
+        try
+        {
+            await WaitUnscaledAsync(gameOverDelay, cancellationToken);
+
+            if (finalScoreLabel != null)
+                finalScoreLabel.text = "Final Score: " + score;
+
+            if (gameOverCanvasGroup != null)
+            {
+                gameOverCanvasGroup.alpha = 0f;
+                gameOverCanvasGroup.interactable = false;
+                gameOverCanvasGroup.blocksRaycasts = false;
+                gameOverCanvasGroup.gameObject.SetActive(true);
+
+                await WaitUnscaledAsync(fadeDuration, cancellationToken , gameOverCanvasGroup);
+
+                gameOverCanvasGroup.alpha = 1f;
+                gameOverCanvasGroup.interactable = true;
+                gameOverCanvasGroup.blocksRaycasts = true;
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // GameManager was destroyed or Play Mode stopped mid-transition
+        }
+    }
+
+    private async Awaitable WaitUnscaledAsync(float duration, CancellationToken cancellationToken, CanvasGroup fadeTarget = null)
+    {
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            await Awaitable.NextFrameAsync(cancellationToken);
+            elapsed += Time.unscaledDeltaTime;
+            if (fadeTarget != null)
+                fadeTarget.alpha = Mathf.Clamp01(elapsed / duration);
         }
     }
 
