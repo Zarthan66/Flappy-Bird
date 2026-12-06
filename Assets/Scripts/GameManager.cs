@@ -3,14 +3,17 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    public GameManager Instance { get; private set; }
+    public static GameManager Instance { get; private set; }
+    private bool isGameOver = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    [SerializeField] private Text scoreText;
-    [SerializeField] private Text highScoreText;
+    [SerializeField] private Text scoreLabel;
+    [SerializeField] private Text highScoreLabel;
+    [SerializeField] private int scoreGain;
 
-    private int score;
-    private int highScore;
+    [SerializeField] private int score;
+    [SerializeField] private int highScore;
+    
 
     public int Score
     {
@@ -18,24 +21,25 @@ public class GameManager : MonoBehaviour
         set
         {
             score = value;
-            scoreText.text = score.ToString();
+            scoreLabel.text = "Score: " + score.ToString();
             if (score > highScore)
             {
                 highScore = score;
-                highScoreText.text = "High Score: " + highScore.ToString();
+                highScoreLabel.text = "High Score: " + highScore.ToString();
             }
         }
     }
 
     private void Awake()
     {
+        if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
     }
 
     void Start()
     {
         highScore = SaveSystem.Load().highScore;      // load saved value
-        highScoreText.text = highScore.ToString();
+        highScoreLabel.text = "High Score: " + highScore.ToString();
         Score = 0;
     }
 
@@ -45,10 +49,27 @@ public class GameManager : MonoBehaviour
         
     }
 
-    public void GameOver()
+    public bool GameOver
     {
-        SaveSystem.Save(new SaveData { highScore = highScore });
+        get { return isGameOver; }
+        set
+        {
+            isGameOver = value;
+            if (isGameOver)
+            {
+                SaveSystem.Save(new SaveData { highScore = highScore });
+            }
+        }
     }
+
+    public void AddScore()
+    {
+        if (!isGameOver)
+        {
+            Score += scoreGain;
+        }
+    }
+
 
 
 }
