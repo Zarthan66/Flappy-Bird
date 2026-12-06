@@ -2,16 +2,12 @@ using UnityEngine;
 
 public class ScoreArea : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public int scoreIncrement = 1;
-    void Start()
+    private void OnTriggerEnter(Collider other)
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        if (other.CompareTag("Player"))
+        {
+            Debug.Log("Player entered score area [" + GameManager.Instance.Score + "]");
+            GameManager.Instance.AddScore();
+        }
     }
 }

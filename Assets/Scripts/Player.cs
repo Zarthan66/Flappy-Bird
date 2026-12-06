@@ -18,7 +18,7 @@ public class Player : MonoBehaviour
     void Update()
     {
 
-        if(isAlive)
+        if(isAlive && !GameManager.Instance.GameOver)
         { 
 
             if (Keyboard.current.spaceKey.wasPressedThisFrame)
@@ -31,10 +31,12 @@ public class Player : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        Debug.Log("Hit: " + collision.gameObject.name + " | tag: " + collision.gameObject.tag);
+        //Debug.Log("Hit: " + collision.gameObject.name + " | tag: " + collision.gameObject.tag);
         if (collision.gameObject.CompareTag("Pipe"))
         {
             isAlive = false;
+            // give it if when ressurection is available
+            GameManager.Instance.GameOver = true;
             Debug.Log("Player died");
         }
     }
