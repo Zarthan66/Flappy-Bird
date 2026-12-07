@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Text scoreLabel;
     [SerializeField] private Text highScoreLabel;
     [SerializeField] private Button restartButton;
+    [SerializeField] private Button mainMenuButton;
     [SerializeField] private CanvasGroup gameOverCanvasGroup;
     [SerializeField] private Text finalScoreLabel;
     [SerializeField] private float gameOverDelay = 0.4f;
@@ -47,6 +48,11 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        if(mainMenuButton != null)
+            mainMenuButton.onClick.AddListener(BackToMainMenu);
+        if(restartButton != null)
+            restartButton.onClick.AddListener(RestartGame);
+
         if (gameOverCanvasGroup != null)
         {
             gameOverCanvasGroup.alpha = 0f;
@@ -56,7 +62,6 @@ public class GameManager : MonoBehaviour
         highScore = SaveSystem.Load().highScore;      // load saved value
         highScoreLabel.text = "High Score: " + highScore.ToString();
         Score = 0;
-        restartButton.onClick.AddListener(RestartGame);
     }
 
     // Update is called once per frame
@@ -137,6 +142,11 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void BackToMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
+    }
 
 
 }

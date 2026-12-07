@@ -151,6 +151,7 @@ MonoBehaviour:
   scoreLabel: {fileID: 45399839}
   highScoreLabel: {fileID: 1291719223}
   restartButton: {fileID: 180750595}
+  mainMenuButton: {fileID: 643017001}
   gameOverCanvasGroup: {fileID: 1595988581}
   finalScoreLabel: {fileID: 1546686118}
   gameOverDelay: 0.4
