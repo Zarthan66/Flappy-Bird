@@ -3,8 +3,7 @@ using UnityEngine.InputSystem;
 
 
 public class Player : MonoBehaviour
-{
-    public bool isAlive = true;    
+{   
     public float jumpForce = 10;
     Rigidbody rb;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -18,9 +17,8 @@ public class Player : MonoBehaviour
     void Update()
     {
 
-        if(isAlive && !GameManager.Instance.GameOver)
+        if(!GameManager.Instance.GameOver)
         { 
-
             if (Keyboard.current.spaceKey.wasPressedThisFrame)
             {
                 Debug.Log("Jump pressed");
@@ -34,8 +32,6 @@ public class Player : MonoBehaviour
         //Debug.Log("Hit: " + collision.gameObject.name + " | tag: " + collision.gameObject.tag);
         if (collision.gameObject.CompareTag("Pipe"))
         {
-            isAlive = false;
-            // give it if when ressurection is available
             GameManager.Instance.GameOver = true;
             Debug.Log("Player died");
         }
