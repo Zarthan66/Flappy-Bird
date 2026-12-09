@@ -56,18 +56,9 @@ public class Pipes : MonoBehaviour
         if(randomizedVerticalPos) 
             verticalPosLvl = Random.Range(-1, 2) ;
 
-        
-
         Vector3 currentPos = transform.position;
         currentPos.y = verticalPosLvl;
         transform.position = currentPos;
-
-
-
-
-
-
-
 
         // calculate score area position based on the top and bottom pipe positions
 

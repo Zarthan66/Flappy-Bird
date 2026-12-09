@@ -15,7 +15,11 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Button restartButton;
     [SerializeField] private Button mainMenuButton;
     [SerializeField] private CanvasGroup gameOverCanvasGroup;
+    [SerializeField] private CanvasGroup winCanvasGroup;
+    [SerializeField] private CanvasGroup pauseCanvasGroup;
     [SerializeField] private Text finalScoreLabel;
+    [SerializeField] private Camera mainCamera;
+    [SerializeField] private Player player;
     [SerializeField] private float gameOverDelay = 0.4f;
     [SerializeField] private float fadeDuration = 0.5f;
     [SerializeField] private int scoreGain;
@@ -67,7 +71,13 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        CheckKillZone();
+    }
+
+    bool IsInCameraView(Camera cam, Vector3 targetPos)
+    {
+        Vector3 vp = cam.WorldToViewportPoint(targetPos);
+        return vp.z > 0f && vp.x >= 0f && vp.x <= 1f && vp.y >= 0f && vp.y <= 1f;
     }
 
     public bool GameOver
@@ -82,6 +92,14 @@ public class GameManager : MonoBehaviour
                 SaveSystem.Save(new SaveData { highScore = highScore });
                 _ = ShowGameOverAsync();
             }
+        }
+    }
+
+    private void CheckKillZone()
+    {
+        if (!IsInCameraView(mainCamera, player.transform.position))
+        {
+            GameManager.Instance.GameOver = true;
         }
     }
 
