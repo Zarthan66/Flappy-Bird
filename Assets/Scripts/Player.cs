@@ -17,7 +17,7 @@ public class Player : MonoBehaviour
     void Update()
     {
 
-        if(!GameManager.Instance.GameOver)
+        if(GameManager.Instance.CurrentState == GameState.Playing)
         { 
             if (Keyboard.current.spaceKey.wasPressedThisFrame)
             {
@@ -32,7 +32,7 @@ public class Player : MonoBehaviour
         //Debug.Log("Hit: " + collision.gameObject.name + " | tag: " + collision.gameObject.tag);
         if (collision.gameObject.CompareTag("Pipe"))
         {
-            GameManager.Instance.GameOver = true;
+            GameManager.Instance.SetState(GameState.GameOver);
             Debug.Log("Player died");
         }
     }
