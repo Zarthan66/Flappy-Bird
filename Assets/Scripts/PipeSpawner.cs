@@ -16,7 +16,7 @@ public class PipeSpawner : MonoBehaviour
 
     void SpawnPipe()
     {
-        if(GameManager.Instance.GameOver == false && totalPipesToSpawn > 0)
+        if(GameManager.Instance.CurrentState == GameState.Playing && totalPipesToSpawn > 0)
         {
             Instantiate(pipePrefab, transform.position, transform.rotation);
             totalPipesToSpawn--;
