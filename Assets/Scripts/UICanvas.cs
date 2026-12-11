@@ -8,8 +8,7 @@ public class UICanvas : MonoBehaviour
     [SerializeField] private Text scoreLabel;
     [SerializeField] private Text highScoreLabel;
     [SerializeField] private Text finalScoreLabel;
-    [SerializeField] private Button restartButton;
-    [SerializeField] private Button mainMenuButton;
+
     [SerializeField] private CanvasGroup pausePanel;
     [SerializeField] private CanvasGroup winPanel;
     [SerializeField] private CanvasGroup gameOverPanel;
@@ -24,8 +23,6 @@ public class UICanvas : MonoBehaviour
         gm.StateChanged += OnStateChanged;
         gm.ScoreChanged += OnScoreChanged;
 
-        restartButton.onClick.AddListener(gm.RestartGame);
-        mainMenuButton.onClick.AddListener(gm.BackToMainMenu);
 
         HideInstant(pausePanel);
         HideInstant(winPanel);
@@ -53,10 +50,10 @@ public class UICanvas : MonoBehaviour
         switch (state)
         {
             case GameState.Paused:
-                _ = FadePanelAsync(pausePanel, true, 0f);
+                ShowInstant(pausePanel);
                 break;
             case GameState.Playing:
-                _ = FadePanelAsync(pausePanel, false, 0f);
+                HideInstant(pausePanel);
                 break;
             case GameState.Victory:
             case GameState.GameOver:
@@ -106,6 +103,13 @@ public class UICanvas : MonoBehaviour
         panel.alpha = 0f;
         SetInteractive(panel, false);
         panel.gameObject.SetActive(false);
+    }
+
+    private static void ShowInstant(CanvasGroup panel)
+    {
+        panel.alpha = 1f;
+        SetInteractive(panel, true);
+        panel.gameObject.SetActive(true);
     }
 
     private static void SetInteractive(CanvasGroup panel, bool on)
