@@ -1,7 +1,7 @@
 using System;
+using TMPro;    
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;    
 
 public class MenuPanel : MonoBehaviour
 {
@@ -13,6 +13,8 @@ public class MenuPanel : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        var gm = GameManager.Instance;
+       
         if (restartButton != null)
             restartButton.onClick.AddListener(GameManager.Instance.RestartGame);
         if (mainMenuButton != null)

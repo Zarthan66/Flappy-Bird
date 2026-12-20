@@ -2,13 +2,15 @@ using System;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class UICanvas : MonoBehaviour
 {
-    [SerializeField] private Text scoreLabel;
-    [SerializeField] private Text highScoreLabel;
-    [SerializeField] private Text finalScoreLabel;
+    //[SerializeField] private TMP_Text scoreLabel;
+    //[SerializeField] private TMP_Text highScoreLabel;
+    //[SerializeField] private TMP_Text finalScoreLabel;
 
+    [SerializeField] private CanvasGroup hudPanel;
     [SerializeField] private CanvasGroup pausePanel;
     [SerializeField] private CanvasGroup winPanel;
     [SerializeField] private CanvasGroup gameOverPanel;
@@ -21,13 +23,12 @@ public class UICanvas : MonoBehaviour
     {
         var gm = GameManager.Instance;
         gm.StateChanged += OnStateChanged;
-        gm.ScoreChanged += OnScoreChanged;
 
-
+        ShowInstant(hudPanel);
         HideInstant(pausePanel);
         HideInstant(winPanel);
         HideInstant(gameOverPanel);
-        OnScoreChanged(gm.Score, gm.HighScore);
+
     }
 
     private void OnDestroy()
@@ -36,14 +37,8 @@ public class UICanvas : MonoBehaviour
         fadeCts?.Dispose();
         if (GameManager.Instance == null) return;
         GameManager.Instance.StateChanged -= OnStateChanged;
-        GameManager.Instance.ScoreChanged -= OnScoreChanged;
     }
 
-    private void OnScoreChanged(int score, int highScore)
-    {
-        scoreLabel.text = "Score: " + score;
-        highScoreLabel.text = "High Score: " + highScore;
-    }
 
     private void OnStateChanged(GameState state)
     {
@@ -58,7 +53,6 @@ public class UICanvas : MonoBehaviour
             case GameState.Victory:
             case GameState.GameOver:
                 HideInstant(pausePanel);
-                finalScoreLabel.text = "Final Score: " + GameManager.Instance.Score;
                 _ = FadePanelAsync(state == GameState.Victory ? winPanel : gameOverPanel, true, endStateDelay);
                 break;
         }
