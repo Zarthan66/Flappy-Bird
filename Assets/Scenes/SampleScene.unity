@@ -296,13 +296,15 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 129841806}
+  - component: {fileID: 129841807}
+  - component: {fileID: 129841808}
   m_Layer: 5
   m_Name: HUDPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &129841806
 RectTransform:
   m_ObjectHideFlags: 0
@@ -324,6 +326,32 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0.000061035}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &129841807
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 129841805}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &129841808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 129841805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f321302db1d0124b9dee7c337543f4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HUDPanel
+  scoreLabel: {fileID: 1945757250}
+  highScoreLabel: {fileID: 1781117633}
 --- !u!1 &129886491
 GameObject:
   m_ObjectHideFlags: 0
@@ -1540,6 +1568,7 @@ MonoBehaviour:
   mainMenuButton: {fileID: 1064763904}
   settingButton: {fileID: 1712305622}
   continueButton: {fileID: 1191151199}
+  finalScoreLabel: {fileID: 0}
 --- !u!1 &626074026
 GameObject:
   m_ObjectHideFlags: 0
@@ -3465,9 +3494,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80e5c08fc64ac3244880ee75a873cb97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  scoreLabel: {fileID: 0}
-  highScoreLabel: {fileID: 0}
-  finalScoreLabel: {fileID: 0}
+  hudPanel: {fileID: 129841807}
   pausePanel: {fileID: 621258174}
   winPanel: {fileID: 1764518512}
   gameOverPanel: {fileID: 1595988581}
@@ -3573,10 +3600,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f11e7adaca4f574c9464a6eb7340b54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuPanel
-  restartButton: {fileID: 0}
-  mainMenuButton: {fileID: 0}
+  restartButton: {fileID: 2068594860}
+  mainMenuButton: {fileID: 1268017662}
   settingButton: {fileID: 0}
   continueButton: {fileID: 0}
+  finalScoreLabel: {fileID: 961912420}
 --- !u!1 &1695828417
 GameObject:
   m_ObjectHideFlags: 0
@@ -3927,7 +3955,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1764518511
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3977,9 +4005,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   restartButton: {fileID: 0}
-  mainMenuButton: {fileID: 0}
+  mainMenuButton: {fileID: 631934524}
   settingButton: {fileID: 0}
-  continueButton: {fileID: 0}
+  continueButton: {fileID: 1119984732}
+  finalScoreLabel: {fileID: 2102034155}
 --- !u!1 &1781117631
 GameObject:
   m_ObjectHideFlags: 0
@@ -4014,8 +4043,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -541.8128, y: 266.1888}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: -441.8128, y: 265.46802}
+  m_SizeDelta: {x: 400, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1781117633
 MonoBehaviour:
@@ -4151,8 +4180,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -541.8128, y: 333.6669}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: -441.8128, y: 333.37396}
+  m_SizeDelta: {x: 400, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1945757250
 MonoBehaviour:

@@ -9,6 +9,7 @@ public class MenuPanel : MonoBehaviour
     [SerializeField] private Button mainMenuButton;
     [SerializeField] private Button settingButton;
     [SerializeField] private Button continueButton;
+    [SerializeField] private TMP_Text finalScoreLabel;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -23,6 +24,9 @@ public class MenuPanel : MonoBehaviour
         //    settingButton.onClick.AddListener(GameManager.Instance.OpenSettings);
         if (continueButton != null)
                 continueButton.onClick.AddListener(GameManager.Instance.TogglePause);
+
+        if(finalScoreLabel != null)
+            finalScoreLabel.text = $"Final Score: {gm.Score.ToString()}";
     }
 
     // Update is called once per frame
