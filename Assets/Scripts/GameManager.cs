@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public enum GameState { Playing, Victory, GameOver, Paused }
@@ -31,8 +32,14 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
+        if(player == null) return;
+
         if (CurrentState == GameState.Playing && !IsInCameraView(player.transform.position))
             SetState(GameState.GameOver);
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            GameManager.Instance.TogglePause();
+        }
     }
 
     public void SetState(GameState newState)
@@ -62,7 +69,18 @@ public class GameManager : MonoBehaviour
     }
 
     public void RestartGame() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-    public void BackToMainMenu() => SceneManager.LoadScene("MainMenu");
+    public void BackToMainMenu() => SceneManager.LoadScene("FlappyMainMenu");
+
+    public void LoadScene(string sceneName) => SceneManager.LoadScene(sceneName);
+
+    public void QuitGame()
+    {
+        #if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+        #else
+            Application.Quit();
+        #endif
+    }
 
     private bool IsInCameraView(Vector3 pos)
     {

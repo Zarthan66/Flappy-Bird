@@ -24,10 +24,6 @@ public class Player : MonoBehaviour
                 Debug.Log("Jump pressed");
                 rb.linearVelocity = new Vector3(rb.linearVelocity.x, jumpForce, rb.linearVelocity.z);
             }
-            if(Keyboard.current.escapeKey.wasPressedThisFrame)
-            {
-                GameManager.Instance.TogglePause();
-            }
         }
     }
 
