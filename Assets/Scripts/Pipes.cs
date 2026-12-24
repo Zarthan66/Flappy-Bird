@@ -9,7 +9,7 @@ public class Pipes : MonoBehaviour
     private int bottomDiff;
 
     [Tooltip("Vertical position of the pipes. If randomizedVerticalPos is true, this value will be ignored.")]
-    public int verticalPosLvl;
+    [SerializeField] private float verticalRange = 20f; // how far up or down random can move it
     public bool randomizedVerticalPos = false;
     private GameObject scoreArea;
     private GameObject topPipe;
@@ -53,12 +53,12 @@ public class Pipes : MonoBehaviour
         topPipe.transform.localPosition = localPosTopPipe;
         bottomPipe.transform.localPosition = localPosBottomPipe;
 
-        if(randomizedVerticalPos) 
-            verticalPosLvl = Random.Range(-1, 2) ;
-
-        Vector3 currentPos = transform.position;
-        currentPos.y = verticalPosLvl;
-        transform.position = currentPos;
+        if (randomizedVerticalPos)
+        {
+            Vector3 currentPos = transform.position;
+            currentPos.y += Random.Range(-verticalRange, verticalRange);
+            transform.position = currentPos;
+        }
 
         // calculate score area position based on the top and bottom pipe positions
 

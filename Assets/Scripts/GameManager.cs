@@ -68,20 +68,6 @@ public class GameManager : MonoBehaviour
         ScoreChanged?.Invoke(Score, HighScore);
     }
 
-    public void RestartGame() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-    public void BackToMainMenu() => SceneManager.LoadScene("FlappyMainMenu");
-
-    public void LoadScene(string sceneName) => SceneManager.LoadScene(sceneName);
-
-    public void QuitGame()
-    {
-        #if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-        #else
-            Application.Quit();
-        #endif
-    }
-
     private bool IsInCameraView(Vector3 pos)
     {
         Vector3 vp = mainCamera.WorldToViewportPoint(pos);

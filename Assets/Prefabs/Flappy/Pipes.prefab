@@ -254,7 +254,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   difficultyLevel: 0
-  verticalPosLvl: 0
+  verticalRange: 20
   randomizedVerticalPos: 0
   speed: 5
   deathRange: -15
@@ -307,7 +307,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pipe
   difficultyLevel: 3
-  verticalPosLvl: 2
+  verticalRange: 3
   randomizedVerticalPos: 1
   speed: 5
   deathRange: -50
@@ -439,7 +439,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pipe
   difficultyLevel: 0
-  verticalPosLvl: 0
+  verticalRange: 20
   randomizedVerticalPos: 0
   speed: 5
   deathRange: -15
